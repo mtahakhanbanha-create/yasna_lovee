@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love Yasna 💙</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(#0b1022, #05060c);
+  font-family: Arial;
+  color: #7ecbff;
+}
+
+/* 💫 Title */
+.title {
+  text-align: center;
+  font-size: 52px;
+  margin-top: 60px;
+  text-shadow: 0 0 15px #7ecbff, 0 0 40px #7ecbff;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+/* 💬 text */
+.text {
+  text-align: center;
+  font-size: 28px;
+  margin-top: 40px;
+}
+
+/* 🌟 stars */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+/* 💙 heart */
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #ff4fa3;
+  transform: rotate(45deg);
+  animation: float 6s linear infinite;
+  box-shadow: 0 0 15px #ff4fa3;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #ff4fa3;
+  border-radius: 50%;
+}
+
+.heart::before { left: -10px; }
+.heart::after { top: -10px; }
+
+@keyframes float {
+  from { transform: translateY(100vh) rotate(45deg); }
+  to { transform: translateY(-10vh) rotate(45deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">LOVE YASNA 💙</div>
+<div class="text" id="txt"></div>
+
+<script>
+
+let text = "I LOVE YOU YASNA 💙";
+let i = 0;
+
+/* 💬 typing */
+function type(){
+  if(i < text.length){
+    document.getElementById("txt").innerHTML += text[i];
+    i++;
+    setTimeout(type, 90);
+  }
+}
+type();
+
+/* 🌟 stars */
+for(let i=0;i<150;i++){
+  let s = document.createElement("div");
+  s.className = "star";
+  s.style.left = Math.random()*window.innerWidth + "px";
+  s.style.top = Math.random()*window.innerHeight + "px";
+  document.body.appendChild(s);
+}
+
+/* 💙 hearts */
+function createHeart(){
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.style.left = Math.random()*window.innerWidth + "px";
+  document.body.appendChild(h);
+
+  setTimeout(()=>h.remove(), 6000);
+}
+
+setInterval(createHeart, 250);
+
+</script>
+
+</body>
+  </html>
